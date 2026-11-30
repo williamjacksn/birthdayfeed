@@ -21,7 +21,7 @@ __web_server_threads__ = int(os.getenv("WEB_SERVER_THREADS", "8"))
 __scheme__ = os.getenv("SCHEME", "https")
 
 app = flask.Flask(__name__)
-app.wsgi_app = werkzeug.middleware.proxy_fix.ProxyFix(  # ty:ignore[invalid-assignment]
+app.wsgi_app = werkzeug.middleware.proxy_fix.ProxyFix(
     app.wsgi_app, x_for=1, x_proto=1, x_port=1
 )
 
